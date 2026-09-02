@@ -22,7 +22,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
+    ><script async src="https://www.googletagmanager.com/gtag/js?id=G-TNM5BTFNTS"></script>
+      <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-TNM5BTFNTS);
+      </script>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
