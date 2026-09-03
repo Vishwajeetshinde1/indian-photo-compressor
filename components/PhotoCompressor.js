@@ -216,7 +216,7 @@ const PhotoCompressor = () => {
                 <div className="grid grid-cols-2 gap-3">
                   {Object.entries(presets).map(([key, preset]) => (
                     <button key={key} onClick={() => compressImage(image.file, preset)} disabled={loading} className="p-4 rounded-lg border-2 border-slate-200 hover:border-blue-400 bg-white disabled:opacity-50">
-                      <p className="font-medium text-sm text-slate-900">{preset.name}</p>
+                      <p className="font-medium text-sm text-slate-900">{preset.name}</p><input type="number" value={customWidth} onChange={(e) => setCustomWidth(e.target.value)} min="50" max="2000" className="px-3 py-2 border-2 border-blue-500 rounded text-sm bg-white text-blue-900 font-semibold focus:outline-none focus:border-blue-700" placeholder="Width" />
                       <p className="text-xs text-slate-600 mt-1">{preset.width}×{preset.height}px</p>
                       <p className="text-xs text-slate-500">≤{preset.maxSize}KB</p>
                     </button>
@@ -230,8 +230,8 @@ const PhotoCompressor = () => {
                 {showCustomOptions && (
                   <div className="mt-4 p-4 bg-blue-50 rounded-lg border-2 border-blue-200 space-y-3">
                     <div className="grid grid-cols-2 gap-2">
-                      <input type="number" value={customWidth} onChange={(e) => setCustomWidth(e.target.value)} min="50" max="2000" className="px-2 py-2 border border-slate-300 rounded text-sm" placeholder="Width" />
-                      <input type="number" value={customHeight} onChange={(e) => setCustomHeight(e.target.value)} min="50" max="2000" className="px-2 py-2 border border-slate-300 rounded text-sm" placeholder="Height" />
+                   <input type="number" value={customWidth} onChange={(e) => setCustomWidth(e.target.value)} min="50" max="2000" className="px-3 py-2 border-2 border-blue-500 rounded text-sm bg-white text-blue-900 font-semibold focus:outline-none focus:border-blue-700" placeholder="Width" />
+                  <input type="number" value={customWidth} onChange={(e) => setCustomWidth(e.target.value)} min="50" max="2000" className="px-3 py-2 border-2 border-blue-500 rounded text-sm bg-white text-blue-900 font-semibold focus:outline-none focus:border-blue-700" placeholder="hight" />
                     </div>
                     <div className="grid grid-cols-4 gap-1">
                       {['20', '50', '100', '200'].map((size) => (
